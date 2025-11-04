@@ -1,0 +1,253 @@
+/* =========================================================
+   MONÉ • Light Elegant Theme
+   Palette: Ivory #F8F6F0 / Beige #EFE3C8 / Gold #D4AF37
+   Typography: Libre Baskerville (titles) + Inter (body)
+   ========================================================= */
+
+:root{
+  --ivory:#F8F6F0;          /* พื้นหลัก */
+  --beige:#EFE3C8;          /* เฉดครีมรอง */
+  --white:#FFFFFF;          /* การ์ด */
+  --ink:#2B2B2B;            /* ตัวอักษรหลัก */
+  --muted:#6B6F76;          /* ตัวอักษรรอง */
+  --gold:#D4AF37;           /* Champagne Gold */
+  --gold-weak: rgba(212,175,55,.18);
+  --line: rgba(0,0,0,.08);  /* เส้นคั่นบาง */
+  --shadow: 0 12px 26px rgba(34,32,28,.08);
+}
+
+*{ box-sizing:border-box }
+html,body{ margin:0; padding:0 }
+body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;
+  background:
+    radial-gradient(900px 420px at 12% -6%, #efe3c866, transparent 60%),
+    radial-gradient(900px 420px at 88% 0%,  #efe3c85c, transparent 60%),
+    var(--ivory);
+  color:var(--ink);
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+img{ max-width:100%; display:block }
+
+/* ---------- Layout helpers ---------- */
+.container{ width:min(1120px,92vw); margin-inline:auto }
+.section{ padding:56px 0 }
+.section-title{
+  font-family:"Libre Baskerville","Times New Roman",serif;
+  font-size:clamp(22px,2.6vw,28px);
+  color:var(--ink);
+  text-align:center;
+  margin:0 0 22px;
+  position:relative;
+}
+.section-title::after{
+  content:"";
+  display:block;
+  width:86px; height:2px; margin:8px auto 0; border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* =========================================================
+   HERO (โลโก้เด่น + แท็กไลน์)
+   ========================================================= */
+.hero{
+  padding:84px 0 36px;
+  text-align:center;
+}
+.hero .hero-content{ max-width:960px; margin:0 auto }
+
+.logo-img{
+  width:clamp(200px, 22vw, 280px);   /* เด่นขึ้นและ responsive */
+  height:auto;
+  margin-inline:auto;
+  margin-bottom:12px;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.10));
+  transition:transform .3s ease, filter .3s ease;
+}
+.logo-img:hover{ transform:scale(1.03); filter:drop-shadow(0 8px 18px rgba(0,0,0,.14)) }
+
+.tagline{
+  font-family:"Libre Baskerville","Times New Roman",serif;
+  font-weight:700;
+  font-size:clamp(26px,3.2vw,34px);
+  color:var(--ink);
+  letter-spacing:.4px;
+  margin:8px 0 12px;
+  position:relative;
+  line-height:1.3;
+}
+.tagline::after{
+  content:"";
+  display:block;
+  width:120px; height:2px; margin:8px auto 0; border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* เมนูเรียบๆ โทนทองตอนโฮเวอร์ */
+.nav{
+  margin-top:16px;
+  display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+}
+.nav a{
+  color:var(--ink);
+  text-decoration:none;
+  padding:.45rem .9rem;
+  border:1px solid transparent;
+  border-radius:999px;
+  transition:color .25s ease, background-color .25s ease, border-color .25s ease;
+}
+.nav a:hover{
+  color:var(--gold);
+  background:rgba(212,175,55,.08);
+  border-color:rgba(212,175,55,.18);
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+/* ===== ABOUT (Balanced 2-cols) ===== */
+.about{
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* เท่ากัน */
+  gap: 40px;                        /* ช่องไฟกว้างขึ้น */
+  align-items: center;               /* จัดกลางแนวตั้ง */
+}
+
+/* จำกัดบรรทัดข้อความให้อ่านง่าย (ประมาณ 60–70 ตัวอักษร) */
+.about-text{
+  max-width: 60ch;
+  justify-self: center;
+}
+
+/* กรอบรูป + ขนาดพอดี ไม่ใหญ่เกิน */
+.about-media{
+  justify-self: center;
+  width: min(520px, 42vw);          /* ไม่เกิน 520px หรือ 42vw */
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* คุมสัดส่วนและความสูงของรูปให้สมดุล */
+.about-media img{
+  width: 100%;
+  height: clamp(260px, 40vw, 420px); /* สูงไม่ต่ำ/สูงเกิน */
+  object-fit: cover;
+  object-position: center;
+}
+
+/* มือถือ: ซ้อนเป็น 1 คอลัมน์ และจัดเรียงให้รูปอยู่บนหรือใต้ก็ได้ */
+@media (max-width: 900px){
+  .about{ grid-template-columns: 1fr; gap: 22px; }
+  .about-text{ justify-self: start; max-width: 100%; }
+  .about-media{ width: 100%; }
+}
+
+/* =========================================================
+   WORKS (การ์ดโปรเจกต์)
+   ========================================================= */
+.work{
+  display:grid; grid-template-columns: 1.05fr .95fr; gap:18px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  margin:18px 0;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.work:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 46px rgba(34,32,28,.12);
+  border-color:var(--gold-weak);
+}
+.work.reverse{ grid-template-columns:.95fr 1.05fr }
+.work-media{ background:#f5efe0 }
+.work-media img{ width:100%; height:100%; object-fit:cover }
+.work-body{ padding:18px 22px; display:grid; align-content:center; gap:.45rem }
+.work-name{
+  font-family:"Libre Baskerville","Times New Roman",serif;
+  font-size:clamp(18px,2.2vw,22px);
+  color:var(--ink);
+  margin:0;
+}
+.work-meta{ color:var(--gold); font-weight:600; letter-spacing:.2px }
+.work-desc{ color:#444 }
+
+/* =========================================================
+   SKILLS (gold outline pills)
+   ========================================================= */
+.skill-list{
+  display:flex; flex-wrap:wrap; gap:12px; justify-content:center;
+  margin:12px 0 8px; padding:0; list-style:none;
+}
+.skill{
+  padding:.55rem .9rem;
+  border:1px solid var(--gold);
+  color:#7a5b0c;
+  border-radius:999px;
+  background:linear-gradient(#fff,#fff) padding-box,
+             linear-gradient(135deg,var(--gold),transparent 60%) border-box;
+  font-weight:600; letter-spacing:.25px;
+}
+.skill-note{ text-align:center; color:var(--muted) }
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact-list{
+  list-style:none; padding:0; margin:0;
+  display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
+}
+.contact-list a{
+  color:#664f0e; text-decoration:none; padding:.15rem .2rem;
+  border-bottom:1px dotted transparent;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.contact-list a:hover{
+  color:var(--gold);
+  border-color:var(--gold);
+  background:rgba(212,175,55,.06);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer{
+  padding:22px 0 36px;
+  text-align:center;
+  color:#7b7f86;
+  border-top:1px solid var(--line);
+}
+.small{ font-size:.95rem }
+
+/* =========================================================
+   BACK TO TOP
+   ========================================================= */
+#backToTop{
+  position:fixed; right:16px; bottom:16px;
+  width:44px; height:44px; border-radius:12px;
+  border:1px solid var(--gold-weak);
+  background:var(--white);
+  color:#7a5b0c;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  opacity:0; visibility:hidden; transform:translateY(8px);
+  transition:opacity .25s, transform .25s, visibility .25s, box-shadow .25s;
+}
+#backToTop.show{ opacity:1; visibility:visible; transform:translateY(0) }
+#backToTop:hover{ box-shadow:0 10px 26px rgba(34,32,28,.14) }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 900px){
+  .about, .work, .work.reverse{ grid-template-columns:1fr }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; animation:none !important }
+}
